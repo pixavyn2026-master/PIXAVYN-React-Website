@@ -106,7 +106,7 @@ create policy "profile update own name" on public.profiles for update to authent
 
 -- Requests: visitors may submit enquiries; clients see only their own; admins manage all.
 drop policy if exists "public can submit request" on public.project_requests;
-create policy "public can submit request" on public.project_requests for insert to anon, authenticated with check (client_id is null or client_id = auth.uid());
+create policy "public can submit request" on public.project_requests for insert to anon, authenticated with check ((client_id is null or client_id = auth.uid()) and status = 'Pending');
 drop policy if exists "client read own or admin" on public.project_requests;
 create policy "client read own or admin" on public.project_requests for select to authenticated using (client_id = auth.uid() or (client_id is null and lower(email) = lower(auth.jwt() ->> 'email')) or public.is_admin());
 drop policy if exists "admin update requests" on public.project_requests;
