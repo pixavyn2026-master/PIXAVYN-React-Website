@@ -49,3 +49,13 @@ For production: `npm run build` and deploy the generated `dist` directory. Add y
 
 ## Database tables
 `profiles`, `project_requests`, `portfolio_projects`, `team_members`, `studio_settings`, `site_metrics`.
+
+
+---
+
+## Copyright Notice
+
+Copyright © 2026 PIXAVYN Studio.  
+All Rights Reserved.
+
+Unauthorized copying, modification, distribution, or commercial use of this project's original code is prohibited.
